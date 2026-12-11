@@ -457,20 +457,10 @@ public abstract class AbstractAttributedCompositeFigure extends AbstractAttribut
   @Override
   public void draw(Graphics2D g) {
     Rectangle2D clipBounds = g.getClipBounds();
-    if (clipBounds != null) {
-      for (Figure child : getChildren()) {
-        if (child.isVisible()
-            && child
-                .getDrawingArea(AttributeKeys.getScaleFactorFromGraphics(g))
-                .intersects(clipBounds)) {
-          child.draw(g);
-        }
-      }
-    } else {
-      for (Figure child : getChildren()) {
-        if (child.isVisible()) {
-          child.draw(g);
-        }
+    double scale = AttributeKeys.getScaleFactorFromGraphics(g);
+    for (Figure child : getChildren()) {
+      if (child.isDrawableIn(clipBounds, scale)) {
+        child.draw(g);
       }
     }
   }

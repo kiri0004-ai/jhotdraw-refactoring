@@ -115,6 +115,18 @@ public interface Figure extends AttributeProvider, Cloneable, Serializable {
   public void draw(Graphics2D g);
 
   /**
+   * Returns true if this figure is visible and, when a clip is given, its drawing area intersects
+   * that clip. Containers call this before {@link #draw(Graphics2D)} to skip figures that would not
+   * paint anything.
+   *
+   * @param clipBounds the clip of the graphics context, or null if there is no clip
+   * @param scale the scale factor of the graphics context
+   */
+  default boolean isDrawableIn(Rectangle2D clipBounds, double scale) {
+    return isVisible() && (clipBounds == null || getDrawingArea(scale).intersects(clipBounds));
+  }
+
+  /**
    * Gets the layer number of the figure. The layer is used to determine the z-ordering of a figure
    * inside of a drawing. Figures with a higher layer number are drawn after figures with a lower
    * number. The z-order of figures within the same layer is determined by the sequence the figures

@@ -66,17 +66,9 @@ public class DefaultDrawing extends AbstractDrawing {
   public void draw(Graphics2D g, Collection<Figure> children) {
     Rectangle2D clipBounds = g.getClipBounds();
     double scale = AttributeKeys.getScaleFactorFromGraphics(g);
-    if (clipBounds != null) {
-      for (Figure f : children) {
-        if (f.isVisible() && f.getDrawingArea(scale).intersects(clipBounds)) {
-          f.draw(g);
-        }
-      }
-    } else {
-      for (Figure f : children) {
-        if (f.isVisible()) {
-          f.draw(g);
-        }
+    for (Figure f : children) {
+      if (f.isDrawableIn(clipBounds, scale)) {
+        f.draw(g);
       }
     }
   }
